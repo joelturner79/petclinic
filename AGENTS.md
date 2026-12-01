@@ -28,6 +28,7 @@ Each script is foreground; run them in separate terminals.
 ./start-frontend.sh        # Angular dev server on localhost:4200
 ./start-grafana.sh         # Starts grafana on localhost:3300 in a docker container
 ```
+Agents: bring the whole stack up in one call with the `start-stack` skill.
 Wait for `✅ started <name> on port <n>` or `❌ …`, never for a fixed timeout. A port held
 by an orphan is reported in < 1s, before anything is built or wiped — the script
 prints the squatter's PID and stops; killing it is your call.
