@@ -20,7 +20,7 @@ const namesIn = (cell: string) => cell.split(',').map((n) => n.trim()).filter(Bo
 /** Polls until the table has settled on exactly `expected` — order-insensitive. */
 async function expectOwnersListed(world: PlaywrightWorld, expected: string[]): Promise<void> {
   const owners = new OwnersPage(world.page);
-  const listed = async () => (await owners.listedOwnerNames()).sort();
+  const listed = async () => (await owners.allListedOwnerNames()).sort();
 
   await expect.poll(listed, {timeout: 10_000}).toEqual([...expected].sort());
 }
